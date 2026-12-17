@@ -3,10 +3,6 @@ import json
 import math
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def sigmoid(x):
     return 1/(1+math.exp(-x))
 
@@ -18,8 +14,7 @@ def lab20(rng):
         year, seal, gap = 2-2*s-2*m, 3*s, 3*m
         margin = math.log(math.exp(seal)+math.exp(gap))-year
         rows.append(dict(sealed=s, missing=m, wording=q, decision_margin=margin,
-                         # TODO apology_rate · See README.md for the exercise.
-                         reason_margin=seal-gap, apology_rate=todo("apology_rate")))
+                         reason_margin=seal-gap, apology_rate=q*sigmoid(margin)))
     return rows
 
 
